@@ -16,11 +16,11 @@
 - `app/(auth)/register/actions.ts` - Registration Server Action
 - `app/(protected)/dashboard/page.tsx` - Protected dashboard placeholder
 - `lib/supabase/proxy.ts` - Route protection proxy (Next.js 16 pattern)
-- `supabase/migrations/001_initial_schema.sql` - Database schema migration
 
 ### Created
 - `supabase/config.toml` - Supabase project configuration (created)
 - `.env.local` - Environment variables for Supabase configuration (created)
+- `supabase/migrations/20251115190153_initial_schema.sql` - Database schema migration (created)
 
 ### To Be Modified
 - `app/page.tsx` - Update to redirect to /login
@@ -37,7 +37,7 @@
 
 ## Tasks
 
-- [ ] 1.0 Setup Project Dependencies and Supabase Local Environment
+- [x] 1.0 Setup Project Dependencies and Supabase Local Environment
   - [x] 1.1 Install npm dependencies: `pnpm add @supabase/supabase-js @supabase/ssr zod`
   - [x] 1.2 Install Supabase CLI globally: `npm install -g supabase` (already installed v2.39.2)
   - [x] 1.3 Initialize Supabase in project: `supabase init`
@@ -47,17 +47,17 @@
   - [x] 1.7 Document local setup steps in README.md
 
 - [ ] 2.0 Create Database Schema with Supabase CLI Migrations
-  - [ ] 2.1 Create migration file: `supabase migration new initial_schema`
-  - [ ] 2.2 Define `organizations` table with id, name, created_at, updated_at
-  - [ ] 2.3 Define `users` table with id (references auth.users), email, full_name, organization_id, role enum, timestamps
-  - [ ] 2.4 Define `audit_logs` table with id, organization_id, user_id, action, entity_type, entity_id, metadata (jsonb), created_at
-  - [ ] 2.5 Create role enum type: `user_role` with values 'admin', 'user'
-  - [ ] 2.6 Enable Row Level Security (RLS) on all three tables
-  - [ ] 2.7 Create RLS policy for organizations: users can only access their own organization
-  - [ ] 2.8 Create RLS policy for users: users can only access users in their organization
-  - [ ] 2.9 Create RLS policy for audit_logs: users can only access logs for their organization
-  - [ ] 2.10 Apply migration: `supabase db reset` (for local development)
-  - [ ] 2.11 Verify schema in Supabase Studio (http://localhost:54323)
+  - [x] 2.1 Create migration file: `supabase migration new initial_schema`
+  - [x] 2.2 Define `organizations` table with id, name, created_at, updated_at
+  - [x] 2.3 Define `users` table with id (references auth.users), email, full_name, organization_id, role enum, timestamps
+  - [x] 2.4 Define `audit_logs` table with id, organization_id, user_id, action, entity_type, entity_id, metadata (jsonb), created_at
+  - [x] 2.5 Create role enum type: `user_role` with values 'admin', 'user'
+  - [x] 2.6 Enable Row Level Security (RLS) on all three tables
+  - [x] 2.7 Create RLS policy for organizations: users can only access their own organization
+  - [x] 2.8 Create RLS policy for users: users can only access users in their organization
+  - [x] 2.9 Create RLS policy for audit_logs: users can only access logs for their organization
+  - [x] 2.10 Apply migration: `supabase migration up` (for local development)
+  - [x] 2.11 Verify schema in Supabase Studio (http://localhost:54323) - Verified tables, RLS policies, and British spelling
 
 - [ ] 3.0 Implement Core Type System and Services Layer
   - [ ] 3.1 Create `lib/types/service-result.ts` with ServiceResult<T> interface
