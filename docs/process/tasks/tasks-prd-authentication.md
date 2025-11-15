@@ -15,7 +15,7 @@
 - `app/(auth)/register/page.tsx` - Registration page (Server Component)
 - `app/(auth)/register/actions.ts` - Registration Server Action
 - `app/(protected)/dashboard/page.tsx` - Protected dashboard placeholder
-- `lib/supabase/proxy.ts` - Route protection proxy (Next.js 16 pattern)
+- `proxy.ts` - Route protection proxy (Next.js 16 pattern, in project root)
 
 ### Created
 - `supabase/config.toml` - Supabase project configuration (created)
@@ -71,7 +71,7 @@
   - [x] 3.9 Implement getCurrentUser() method in auth-service (fetches user with org data)
   - [x] 3.10 Add Zod schemas for validation in auth-service (email, password, names)
 
-- [ ] 4.0 Build Authentication UI and Server Actions
+- [x] 4.0 Build Authentication UI and Server Actions
   - [x] 4.1 Create route group `app/(auth)/` for unauthenticated pages
   - [x] 4.2 Create `app/(auth)/register/page.tsx` as Server Component with registration form
   - [x] 4.3 Create `app/(auth)/register/actions.ts` with registerAction Server Action
@@ -91,18 +91,18 @@
   - [x] 4.17 Update `app/page.tsx` to redirect unauthenticated users to /login
 
 - [ ] 5.0 Implement Route Protection and Session Management
-  - [ ] 5.1 Create `lib/supabase/proxy.ts` implementing Next.js 16 proxy pattern
-  - [ ] 5.2 Add session check for routes starting with `/dashboard` or `/(protected)`
-  - [ ] 5.3 Redirect unauthenticated users to /login
-  - [ ] 5.4 Create `lib/auth/guards.ts` with requireAuth() function
-  - [ ] 5.5 Implement requireAuth() to check session and redirect if needed
-  - [ ] 5.6 Implement requireAdmin() to check user role is 'admin'
-  - [ ] 5.7 Create route group `app/(protected)/` for authenticated pages
-  - [ ] 5.8 Create `app/(protected)/dashboard/page.tsx` with requireAuth() guard
-  - [ ] 5.9 Add basic dashboard UI showing user name and organization
-  - [ ] 5.10 Create logout Server Action in dashboard
-  - [ ] 5.11 Add logout button to dashboard
-  - [ ] 5.12 Ensure all async request APIs (cookies, headers) are properly awaited
+  - [x] 5.1 Create `proxy.ts` in project root implementing Next.js 16 proxy pattern
+  - [x] 5.2 Add session check for routes starting with `/dashboard` or `/(protected)`
+  - [x] 5.3 Redirect unauthenticated users to /login
+  - [x] 5.4 Create `lib/auth/guards.ts` with requireAuth() function
+  - [x] 5.5 Implement requireAuth() to check session and redirect if needed
+  - [x] 5.6 Implement requireAdmin() to check user role is 'admin'
+  - [x] 5.7 Create route group `app/(protected)/` for authenticated pages
+  - [x] 5.8 Create `app/(protected)/dashboard/page.tsx` with requireAuth() guard
+  - [x] 5.9 Add basic dashboard UI showing user name and organization
+  - [x] 5.10 Create logout Server Action in dashboard
+  - [x] 5.11 Add logout button to dashboard
+  - [x] 5.12 Ensure all async request APIs (cookies, headers) are properly awaited
 
 - [ ] 6.0 Testing and Validation
   - [ ] 6.1 Test registration flow: create account, verify auto-login, check redirect to dashboard
