@@ -46,7 +46,7 @@
   - [x] 1.6 Add `.env.local` to `.gitignore` if not already present (already covered by `.env*` pattern)
   - [x] 1.7 Document local setup steps in README.md
 
-- [ ] 2.0 Create Database Schema with Supabase CLI Migrations
+- [x] 2.0 Create Database Schema with Supabase CLI Migrations
   - [x] 2.1 Create migration file: `supabase migration new initial_schema`
   - [x] 2.2 Define `organizations` table with id, name, created_at, updated_at
   - [x] 2.3 Define `users` table with id (references auth.users), email, full_name, organization_id, role enum, timestamps
@@ -60,16 +60,16 @@
   - [x] 2.11 Verify schema in Supabase Studio (http://localhost:54323) - Verified tables, RLS policies, and British spelling
 
 - [ ] 3.0 Implement Core Type System and Services Layer
-  - [ ] 3.1 Create `lib/types/service-result.ts` with ServiceResult<T> interface
-  - [ ] 3.2 Create `lib/types/database.types.ts` with Organization, User, AuditLog, UserRole types
-  - [ ] 3.3 Create `lib/supabase/server.ts` with createClient() for Server Components/Actions using @supabase/ssr
-  - [ ] 3.4 Create `lib/supabase/client.ts` with createClient() for Client Components using @supabase/ssr
-  - [ ] 3.5 Create `lib/services/audit-service.ts` with log() method returning ServiceResult
-  - [ ] 3.6 Create `lib/services/auth-service.ts` with register() method (creates auth user, org, user record, audit log)
-  - [ ] 3.7 Implement login() method in auth-service (authenticates, logs audit entry)
-  - [ ] 3.8 Implement logout() method in auth-service (signs out, logs audit entry)
-  - [ ] 3.9 Implement getCurrentUser() method in auth-service (fetches user with org data)
-  - [ ] 3.10 Add Zod schemas for validation in auth-service (email, password, names)
+  - [x] 3.1 Create `lib/types/service-result.ts` with ServiceResult<T> interface
+  - [x] 3.2 Create `lib/types/database.types.ts` with Organisation, User, AuditLog, UserRole types
+  - [x] 3.3 Create `lib/supabase/server.ts` with createClient() for Server Components/Actions using @supabase/ssr
+  - [x] 3.4 Create `lib/supabase/client.ts` with createClient() for Client Components using @supabase/ssr
+  - [x] 3.5 Create `lib/services/audit-service.ts` with log() method returning ServiceResult
+  - [x] 3.6 Create `lib/services/auth-service.ts` with register() method (creates auth user, org, user record, audit log)
+  - [x] 3.7 Implement login() method in auth-service (authenticates, logs audit entry)
+  - [x] 3.8 Implement logout() method in auth-service (signs out, logs audit entry)
+  - [x] 3.9 Implement getCurrentUser() method in auth-service (fetches user with org data)
+  - [x] 3.10 Add Zod schemas for validation in auth-service (email, password, names)
 
 - [ ] 4.0 Build Authentication UI and Server Actions
   - [ ] 4.1 Create route group `app/(auth)/` for unauthenticated pages
