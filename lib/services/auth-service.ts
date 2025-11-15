@@ -51,7 +51,8 @@ export const authService = {
       if (!validationResult.success) {
         return {
           success: false,
-          error: validationResult.error.issues[0]?.message || "Validation failed",
+          error:
+            validationResult.error.issues[0]?.message || "Validation failed",
         };
       }
 
@@ -139,7 +140,8 @@ export const authService = {
       if (!validationResult.success) {
         return {
           success: false,
-          error: validationResult.error.issues[0]?.message || "Validation failed",
+          error:
+            validationResult.error.issues[0]?.message || "Validation failed",
         };
       }
 

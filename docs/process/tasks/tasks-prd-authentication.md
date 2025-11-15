@@ -59,7 +59,7 @@
   - [x] 2.10 Apply migration: `supabase migration up` (for local development)
   - [x] 2.11 Verify schema in Supabase Studio (http://localhost:54323) - Verified tables, RLS policies, and British spelling
 
-- [ ] 3.0 Implement Core Type System and Services Layer
+- [x] 3.0 Implement Core Type System and Services Layer
   - [x] 3.1 Create `lib/types/service-result.ts` with ServiceResult<T> interface
   - [x] 3.2 Create `lib/types/database.types.ts` with Organisation, User, AuditLog, UserRole types
   - [x] 3.3 Create `lib/supabase/server.ts` with createClient() for Server Components/Actions using @supabase/ssr
@@ -72,23 +72,23 @@
   - [x] 3.10 Add Zod schemas for validation in auth-service (email, password, names)
 
 - [ ] 4.0 Build Authentication UI and Server Actions
-  - [ ] 4.1 Create route group `app/(auth)/` for unauthenticated pages
-  - [ ] 4.2 Create `app/(auth)/register/page.tsx` as Server Component with registration form
-  - [ ] 4.3 Create `app/(auth)/register/actions.ts` with registerAction Server Action
-  - [ ] 4.4 Implement form with email, password, full name, organization name fields
-  - [ ] 4.5 Add password visibility toggle (client component or native HTML)
-  - [ ] 4.6 Add inline validation error display
-  - [ ] 4.7 Add loading state to submit button
-  - [ ] 4.8 Add link to login page
-  - [ ] 4.9 Create `app/(auth)/login/page.tsx` as Server Component with login form
-  - [ ] 4.10 Create `app/(auth)/login/actions.ts` with loginAction Server Action
-  - [ ] 4.11 Implement form with email and password fields
-  - [ ] 4.12 Add password visibility toggle
-  - [ ] 4.13 Add inline validation error display
-  - [ ] 4.14 Add loading state to submit button
-  - [ ] 4.15 Add link to registration page
-  - [ ] 4.16 Update `app/layout.tsx` metadata (title: "Task Flow", description)
-  - [ ] 4.17 Update `app/page.tsx` to redirect unauthenticated users to /login
+  - [x] 4.1 Create route group `app/(auth)/` for unauthenticated pages
+  - [x] 4.2 Create `app/(auth)/register/page.tsx` as Server Component with registration form
+  - [x] 4.3 Create `app/(auth)/register/actions.ts` with registerAction Server Action
+  - [x] 4.4 Implement form with email, password, full name, organization name fields
+  - [x] 4.5 Add password visibility toggle (client component or native HTML)
+  - [x] 4.6 Add inline validation error display
+  - [x] 4.7 Add loading state to submit button
+  - [x] 4.8 Add link to login page
+  - [x] 4.9 Create `app/(auth)/login/page.tsx` as Server Component with login form
+  - [x] 4.10 Create `app/(auth)/login/actions.ts` with loginAction Server Action
+  - [x] 4.11 Implement form with email and password fields
+  - [x] 4.12 Add password visibility toggle
+  - [x] 4.13 Add inline validation error display
+  - [x] 4.14 Add loading state to submit button
+  - [x] 4.15 Add link to registration page
+  - [x] 4.16 Update `app/layout.tsx` metadata (title: "Task Flow", description)
+  - [x] 4.17 Update `app/page.tsx` to redirect unauthenticated users to /login
 
 - [ ] 5.0 Implement Route Protection and Session Management
   - [ ] 5.1 Create `lib/supabase/proxy.ts` implementing Next.js 16 proxy pattern
