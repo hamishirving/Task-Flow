@@ -1,28 +1,17 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useActionState } from "react";
 import { registerAction } from "./actions";
 
 export function RegisterForm() {
-  const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
-  const [isPending, startTransition] = useTransition();
-
-  const handleSubmit = async (formData: FormData) => {
-    setError(null);
-    startTransition(async () => {
-      const result = await registerAction(formData);
-      if (!result.success) {
-        setError(result.error || "Registration failed");
-      }
-    });
-  };
+  const [state, formAction, isPending] = useActionState(registerAction, null);
 
   return (
-    <form action={handleSubmit} className="space-y-6">
-      {error && (
+    <form action={formAction} className="space-y-6">
+      {state && !state.success && (
         <div className="rounded-md bg-red-50 p-3 text-sm text-red-800 dark:bg-red-900/20 dark:text-red-400">
-          {error}
+          {state.error || "Registration failed"}
         </div>
       )}
 

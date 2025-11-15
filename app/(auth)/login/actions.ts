@@ -4,7 +4,10 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { authService } from "@/lib/services/auth-service";
 
-export async function loginAction(formData: FormData) {
+export async function loginAction(
+  prevState: { success: boolean; error?: string } | null,
+  formData: FormData
+) {
   const supabase = await createClient();
 
   const result = await authService.login(

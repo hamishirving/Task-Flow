@@ -3,6 +3,7 @@ import type { User, Organisation } from "@/lib/types/database.types";
 import type { ServiceResult } from "@/lib/types/service-result";
 import { z } from "zod";
 import { auditService } from "./audit-service";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 // Zod validation schemas
 export const emailSchema = z.string().email("Invalid email format");
@@ -58,22 +59,30 @@ export const authService = {
 
       const validatedInput = validationResult.data;
 
-      // 1. Create auth user
-      const { data: authData, error: authError } = await supabase.auth.signUp({
-        email: validatedInput.email,
-        password: validatedInput.password,
-      });
+      // Use admin client to bypass RLS for initial provisioning
+      const adminClient = createAdminClient();
 
-      if (authError) {
-        return { success: false, error: authError.message };
+      // 1. Create auth user with admin privileges (auto-confirm email)
+      const { data: adminUser, error: adminCreateError } =
+        await adminClient.auth.admin.createUser({
+          email: validatedInput.email,
+          password: validatedInput.password,
+          email_confirm: true,
+        });
+
+      if (adminCreateError || !adminUser.user) {
+        return {
+          success: false,
+          error:
+            adminCreateError?.message ??
+            "Failed to create authentication user",
+        };
       }
 
-      if (!authData.user) {
-        return { success: false, error: "Failed to create user" };
-      }
+      const userId = adminUser.user.id;
 
-      // 2. Create organisation
-      const { data: organisation, error: orgError } = await supabase
+      // 2. Create organisation with admin client (bypasses RLS)
+      const { data: organisation, error: orgError } = await adminClient
         .from("organisations")
         .insert({ name: validatedInput.organisationName })
         .select()
@@ -81,15 +90,15 @@ export const authService = {
 
       if (orgError) {
         // Rollback: delete auth user if organisation creation fails
-        await supabase.auth.admin.deleteUser(authData.user.id);
+        await adminClient.auth.admin.deleteUser(userId);
         return { success: false, error: orgError.message };
       }
 
       // 3. Create user record with admin role
-      const { data: user, error: userError } = await supabase
+      const { data: user, error: userError } = await adminClient
         .from("users")
         .insert({
-          id: authData.user.id,
+          id: userId,
           email: validatedInput.email,
           full_name: validatedInput.fullName,
           organisation_id: organisation.id,
@@ -100,22 +109,32 @@ export const authService = {
 
       if (userError) {
         // Rollback: delete organisation and auth user
-        await supabase.from("organisations").delete().eq("id", organisation.id);
-        await supabase.auth.admin.deleteUser(authData.user.id);
+        await adminClient.from("organisations").delete().eq("id", organisation.id);
+        await adminClient.auth.admin.deleteUser(userId);
         return { success: false, error: userError.message };
       }
 
       // 4. Create audit log entry
       await auditService.log(
         "user_registered",
-        user.id,
+        userId,
         organisation.id,
         {
           email: validatedInput.email,
           organisation_name: validatedInput.organisationName,
         },
-        supabase
+        adminClient
       );
+
+      // 5. Sign the user in to create a session in the server action
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: validatedInput.email,
+        password: validatedInput.password,
+      });
+
+      if (signInError) {
+        return { success: false, error: signInError.message };
+      }
 
       return {
         success: true,

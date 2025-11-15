@@ -169,7 +169,11 @@ import { createClient } from '@/lib/supabase/server'
 import { itemService } from '@/lib/services/item-service'
 import { revalidatePath } from 'next/cache'
 
-export async function createItem(formData: FormData) {
+// Note: When used with useActionState, signature is (prevState, formData)
+export async function createItem(
+  prevState: { success: boolean; error?: string } | null,
+  formData: FormData
+) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   
@@ -190,6 +194,8 @@ export async function createItem(formData: FormData) {
   return result
 }
 ```
+
+**Important:** Use `useActionState` (not `useTransition`) for Server Actions with forms to properly handle redirects and state.
 
 ### 3. API Routes (External Access Only)
 ```typescript
@@ -238,26 +244,27 @@ export async function GET(request: NextRequest) {
 ```typescript
 "use client"
 
-import { useState } from 'react'
+import { useActionState } from 'react'
 import { createItem } from '@/app/items/actions'
 
 export default function ItemForm() {
-  const [pending, setPending] = useState(false)
-
-  const handleSubmit = async (formData: FormData) => {
-    setPending(true)
-    const result = await createItem(formData)
-    setPending(false)
-    // Handle result
-  }
+  const [state, formAction, isPending] = useActionState(createItem, null)
 
   return (
-    <form action={handleSubmit}>
+    <form action={formAction}>
+      {state && !state.success && (
+        <div className="error">{state.error}</div>
+      )}
       {/* Form fields */}
+      <button disabled={isPending}>
+        {isPending ? 'Submitting...' : 'Submit'}
+      </button>
     </form>
   )
 }
 ```
+
+**Note:** Always use `useActionState` for Server Actions with forms. It properly handles redirects, errors, and pending states. Avoid `useTransition` which interferes with redirects.
 
 ## Database Client Strategy
 

@@ -10,10 +10,17 @@ export default async function DashboardPage() {
   const result = await authService.getCurrentUser(supabase);
 
   if (!result.success || !result.data) {
-    return <div>Error loading user data</div>;
+    return (
+      <div className="min-h-screen bg-zinc-50 px-4 py-8 dark:bg-black">
+        <div className="mx-auto max-w-4xl text-sm text-red-600 dark:text-red-400">
+          Unable to load your profile. Please try signing in again.
+        </div>
+      </div>
+    );
   }
 
-  const { user, organisation } = result.data;
+  const currentUser = result.data;
+  const organisation = currentUser.organisation;
 
   return (
     <div className="min-h-screen bg-zinc-50 px-4 py-8 dark:bg-black">
@@ -24,7 +31,7 @@ export default async function DashboardPage() {
               Dashboard
             </h1>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-              Welcome back, {user.full_name}
+              Welcome back, {currentUser.full_name}
             </p>
           </div>
           <LogoutButton />
@@ -40,7 +47,7 @@ export default async function DashboardPage() {
                 Email
               </dt>
               <dd className="mt-1 text-sm text-black dark:text-zinc-50">
-                {user.email}
+                {currentUser.email}
               </dd>
             </div>
             <div>
@@ -48,7 +55,7 @@ export default async function DashboardPage() {
                 Full Name
               </dt>
               <dd className="mt-1 text-sm text-black dark:text-zinc-50">
-                {user.full_name}
+                {currentUser.full_name}
               </dd>
             </div>
             <div>
@@ -64,7 +71,7 @@ export default async function DashboardPage() {
                 Role
               </dt>
               <dd className="mt-1 text-sm text-black dark:text-zinc-50">
-                {user.role}
+                {currentUser.role}
               </dd>
             </div>
           </dl>

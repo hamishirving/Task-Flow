@@ -1,28 +1,17 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useActionState } from "react";
 import { loginAction } from "./actions";
 
 export function LoginForm() {
-  const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
-  const [isPending, startTransition] = useTransition();
-
-  const handleSubmit = async (formData: FormData) => {
-    setError(null);
-    startTransition(async () => {
-      const result = await loginAction(formData);
-      if (!result.success) {
-        setError(result.error || "Login failed");
-      }
-    });
-  };
+  const [state, formAction, isPending] = useActionState(loginAction, null);
 
   return (
-    <form action={handleSubmit} className="space-y-6">
-      {error && (
+    <form action={formAction} className="space-y-6">
+      {state && !state.success && (
         <div className="rounded-md bg-red-50 p-3 text-sm text-red-800 dark:bg-red-900/20 dark:text-red-400">
-          {error}
+          {state.error || "Login failed"}
         </div>
       )}
 
