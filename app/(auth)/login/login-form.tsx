@@ -2,6 +2,10 @@
 
 import { useState, useActionState } from "react";
 import { loginAction } from "./actions";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -10,59 +14,50 @@ export function LoginForm() {
   return (
     <form action={formAction} className="space-y-6">
       {state && !state.success && (
-        <div className="rounded-md bg-red-50 p-3 text-sm text-red-800 dark:bg-red-900/20 dark:text-red-400">
-          {state.error || "Login failed"}
-        </div>
+        <Alert variant="destructive">
+          <AlertDescription>{state.error || "Login failed"}</AlertDescription>
+        </Alert>
       )}
 
-      <div>
-        <label
-          htmlFor="email"
-          className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
-        >
-          Email
-        </label>
-        <input
+      <div className="space-y-2">
+        <Label htmlFor="email">Email</Label>
+        <Input
           id="email"
           name="email"
           type="email"
           required
-          className="mt-1 block w-full rounded-md border border-zinc-300 px-3 py-2 shadow-sm focus:border-zinc-500 focus:outline-none focus:ring-zinc-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-50 dark:focus:border-zinc-400"
         />
       </div>
 
-      <div>
-        <label
-          htmlFor="password"
-          className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
-        >
-          Password
-        </label>
-        <div className="relative mt-1">
-          <input
+      <div className="space-y-2">
+        <Label htmlFor="password">Password</Label>
+        <div className="relative">
+          <Input
             id="password"
             name="password"
             type={showPassword ? "text" : "password"}
             required
-            className="block w-full rounded-md border border-zinc-300 px-3 py-2 pr-10 shadow-sm focus:border-zinc-500 focus:outline-none focus:ring-zinc-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-50 dark:focus:border-zinc-400"
+            className="pr-10"
           />
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="sm"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute inset-y-0 right-0 flex items-center pr-3 text-sm text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-300"
+            className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
           >
             {showPassword ? "Hide" : "Show"}
-          </button>
+          </Button>
         </div>
       </div>
 
-      <button
+      <Button
         type="submit"
         disabled={isPending}
-        className="w-full rounded-md bg-zinc-900 px-4 py-2 font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
+        className="w-full"
       >
         {isPending ? "Signing in..." : "Sign In"}
-      </button>
+      </Button>
     </form>
   );
 }

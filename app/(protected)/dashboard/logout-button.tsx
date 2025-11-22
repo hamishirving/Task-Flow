@@ -2,6 +2,7 @@
 
 import { useTransition } from "react";
 import { logoutAction } from "./actions";
+import { Button } from "@/components/ui/button";
 
 export function LogoutButton() {
   const [isPending, startTransition] = useTransition();
@@ -13,13 +14,8 @@ export function LogoutButton() {
   };
 
   return (
-    <button
-      onClick={handleLogout}
-      disabled={isPending}
-      className="rounded-md border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
-    >
+    <Button onClick={handleLogout} disabled={isPending} variant="ghost">
       {isPending ? "Signing out..." : "Sign Out"}
-    </button>
+    </Button>
   );
 }
-

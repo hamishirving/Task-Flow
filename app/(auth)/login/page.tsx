@@ -1,31 +1,29 @@
 import { LoginForm } from "./login-form";
 import Link from "next/link";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 px-4 dark:bg-black">
-      <div className="w-full max-w-md space-y-8 rounded-lg bg-white p-8 shadow-lg dark:bg-zinc-900">
-        <div>
-          <h1 className="text-3xl font-semibold text-black dark:text-zinc-50">
-            Sign In
-          </h1>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-            Sign in to your Task Flow account
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle className="text-3xl">Sign In</CardTitle>
+          <CardDescription>Sign in to your Task Flow account</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <LoginForm />
+
+          <p className="text-center text-sm text-muted-foreground">
+            Don't have an account?{" "}
+            <Link
+              href="/register"
+              className="font-medium text-foreground hover:underline"
+            >
+              Sign up
+            </Link>
           </p>
-        </div>
-
-        <LoginForm />
-
-        <p className="text-center text-sm text-zinc-600 dark:text-zinc-400">
-          Don't have an account?{" "}
-          <Link
-            href="/register"
-            className="font-medium text-zinc-950 hover:underline dark:text-zinc-50"
-          >
-            Sign up
-          </Link>
-        </p>
-      </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
